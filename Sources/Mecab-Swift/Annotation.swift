@@ -24,14 +24,17 @@ public struct Annotation:Equatable, FuriganaAnnotating{
     public let partOfSpeech:PartOfSpeech
     public let range:Range<String.Index>
     public let dictionaryForm:String
+    /// MeCab's raw feature fields for this token (IPADic: 4 part-of-speech levels, conjugation type, conjugation form, base, reading, pronunciation). Empty when unknown.
+    public let features:[String]
     let transliteration:Tokenizer.Transliteration
     
     init(token:Token, range:Range<String.Index>, transliteration:Tokenizer.Transliteration) {
-        self.init(base: token.original, reading: token.reading, range: range, dictionaryForm: token.dictionaryForm, transliteration: transliteration, POS: token.partOfSpeech)
+        self.init(base: token.original, reading: token.reading, range: range, dictionaryForm: token.dictionaryForm, transliteration: transliteration, POS: token.partOfSpeech, features: token.features)
     }
     
-    init(base:String, reading:String, range:Range<String.Index>, dictionaryForm:String, transliteration:Tokenizer.Transliteration, POS:PartOfSpeech = .unknown){
+    init(base:String, reading:String, range:Range<String.Index>, dictionaryForm:String, transliteration:Tokenizer.Transliteration, POS:PartOfSpeech = .unknown, features:[String] = []){
         self.base=base
+        self.features=features
         self.range=range
         self.partOfSpeech = POS
         self.transliteration = transliteration
